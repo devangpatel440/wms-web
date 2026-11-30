@@ -5,7 +5,7 @@ test.describe('authentication and role-based access', () => {
   test('rejects a wrong password and stays on the login page', async ({ page }) => {
     await page.goto('/login');
     await page.getByLabel('Username').fill(credentials('technician').username);
-    await page.getByLabel('Password').fill('definitely-not-the-password');
+    await page.getByLabel(/^Password/).fill('definitely-not-the-password');
     await page.getByRole('button', { name: 'Sign in' }).click();
     await expect(page.getByTestId('login-error')).toContainText('Invalid username or password');
     await expect(page).toHaveURL(/\/login$/);

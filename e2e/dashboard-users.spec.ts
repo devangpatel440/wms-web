@@ -11,7 +11,7 @@ test('auditor dashboard counts match the live warehouse and show 7 days of histo
   await expect(page.getByTestId('stat-free')).toHaveText(String(summary.free));
   expect(summary.occupied + summary.free).toBe(24);
 
-  await expect(page.getByTestId('history-chart').locator('svg').first()).toBeVisible();
+  await expect(page.getByTestId('history-chart').locator('canvas').first()).toBeVisible();
   const rows = page.getByTestId('history-table').locator('tbody tr');
   await expect(rows).toHaveCount(7);
   // Today's (last) row is the live state, so it must equal the current counts.
@@ -49,7 +49,7 @@ test('admin creates a technician, who can sign in until access is removed', asyn
   await logoutUI(page);
 
   await page.getByLabel('Username').fill(username);
-  await page.getByLabel('Password').fill(password);
+  await page.getByLabel(/^Password/).fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByTestId('login-error')).toContainText('Invalid username or password');
 });

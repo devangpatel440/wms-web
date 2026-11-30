@@ -13,9 +13,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { BarChart } from '@mui/x-charts/BarChart';
 import { ReactNode, useDeferredValue, useState } from 'react';
 import { useDashboard, useMovements, usePallets } from '../api/queries';
+import { ColumnOccupancyChart, OccupancyHistoryChart, OperationsChart, StockByItemChart } from '../components/charts';
 import { statusColors } from '../theme';
 import { daysSince, formatDateTime, formatDay } from '../utils/format';
 
@@ -70,22 +70,23 @@ export default function DashboardPage() {
         <Stat label="Units in stock" value={data.total_quantity.toLocaleString()} testId="stat-units" />
       </Stack>
 
-      <Section
-        title="Occupancy, last 7 days"
-        subtitle="Each past day shows storage occupancy at the end of that day (23:59 UTC), reconstructed from pallet load/unload times. Today shows the live count."
-      >
-        <Box sx={{ width: '100%', height: 300 }} data-testid="history-chart">
-          <BarChart
-            dataset={data.history.map((h) => ({ ...h, label: formatDay(h.date) }))}
-            xAxis={[{ scaleType: 'band', dataKey: 'label' }]}
-            yAxis={[{ max: data.capacity, label: 'Locations' }]}
-            series={[
-              { dataKey: 'occupied', label: 'Occupied', stack: 'total', color: statusColors.occupied.border },
-              { dataKey: 'free', label: 'Free', stack: 'total', color: statusColors.free.border },
-            ]}
-            margin={{ left: 50, right: 10, top: 40, bottom: 30 }}
-          />
-        </Box>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '3fr 2fr' }, gap: 2 }}>
+        <Section
+          title="Occupancy, last 7 days"
+          subtitle="End-of-day occupancy (23:59 UTC) for past days, reconstructed from load/unload times. Today is live."
+        >
+          <Box sx={{ position: 'relative', width: '100%', height: 300 }} data-testid="history-chart">
+            <OccupancyHistoryChart data={data} />
+          </Box>
+        </Section>
+        <Section title="Loads and unloads" subtitle="Shuttle operations per day, last 7 days.">
+          <Box sx={{ position: 'relative', width: '100%', height: 300 }} data-testid="operations-chart">
+            <OperationsChart data={data} />
+          </Box>
+        </Section>
+      </Box>
+
+      <Section title="Daily values" subtitle="The numbers behind the two charts above.">
         <TableContainer sx={{ mt: 1 }}>
           <Table size="small" aria-label="Daily occupancy values" data-testid="history-table">
             <TableHead>
@@ -112,8 +113,14 @@ export default function DashboardPage() {
         </TableContainer>
       </Section>
 
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
-        <Section title="Stock by item">
+      <Section title="Stock by item" subtitle="Units in stock for the top items. Hover a bar for its pallet count.">
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '3fr 2fr' }, gap: 2, alignItems: 'start' }}>
+          <Box
+            sx={{ position: 'relative', width: '100%', height: Math.max(160, data.items.length * 36 + 40) }}
+            data-testid="items-chart"
+          >
+            <StockByItemChart data={data} />
+          </Box>
           <TableContainer>
             <Table size="small">
               <TableHead>
@@ -134,6 +141,14 @@ export default function DashboardPage() {
               </TableBody>
             </Table>
           </TableContainer>
+        </Box>
+      </Section>
+
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
+        <Section title="Occupancy by column" subtitle="Occupied and free storage locations in each column of the rack.">
+          <Box sx={{ position: 'relative', width: '100%', height: 260 }} data-testid="column-chart">
+            <ColumnOccupancyChart data={data} />
+          </Box>
         </Section>
         <Section title="Longest-stored pallets" subtitle="Candidates for inspection or rotation.">
           <TableContainer>

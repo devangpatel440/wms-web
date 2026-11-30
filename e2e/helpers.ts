@@ -29,7 +29,7 @@ export async function loginUI(page: Page, role: DemoRole | { username: string; p
   const { username, password } = typeof role === 'string' ? credentials(role) : role;
   await page.goto('/login');
   await page.getByLabel('Username').fill(username);
-  await page.getByLabel('Password').fill(password);
+  await page.getByLabel(/^Password/).fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByTestId('current-user')).toContainText(username);
 }
