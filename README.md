@@ -6,8 +6,9 @@ React + TypeScript (Vite, MUI) frontend for a 5×5 warehouse with load, unload, 
 |---|---|
 | UI repository | https://github.com/devangpatel440/wms-web |
 | API repository | https://github.com/devangpatel440/wps-api ([setup README](https://github.com/devangpatel440/wps-api#readme)) |
-| Hosted UI / login | https://HOSTED-UI/login |
-| Hosted API | https://HOSTED-API/health/ |
+| Hosted UI | https://wms-web-five.vercel.app |
+| Browser login | https://wms-web-five.vercel.app/login |
+| Hosted API | https://wps-api-indol.vercel.app (health check: [/health/](https://wps-api-indol.vercel.app/health/)) |
 | Design | [DESIGN.md](DESIGN.md) |
 | AI usage | [AI_USAGE.md](AI_USAGE.md) |
 
