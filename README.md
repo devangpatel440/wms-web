@@ -4,8 +4,8 @@ React + TypeScript (Vite, MUI) frontend for a 5×5 warehouse with load, unload, 
 
 | | |
 |---|---|
-| UI repository | https://github.com/OWNER/wms-web |
-| API repository | https://github.com/OWNER/wms-api ([setup README](https://github.com/OWNER/wms-api#readme)) |
+| UI repository | https://github.com/devangpatel440/wms-web |
+| API repository | https://github.com/devangpatel440/wps-api ([setup README](https://github.com/devangpatel440/wps-api#readme)) |
 | Hosted UI / login | https://HOSTED-UI/login |
 | Hosted API | https://HOSTED-API/health/ |
 | Design | [DESIGN.md](DESIGN.md) |
@@ -20,7 +20,7 @@ React + TypeScript (Vite, MUI) frontend for a 5×5 warehouse with load, unload, 
 
 ## Run locally
 
-1. Start the API. In the `wms-api` repo:
+1. Start the API. In the API repo ([wps-api](https://github.com/devangpatel440/wps-api)):
 
    ```bash
    python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -112,4 +112,4 @@ e2e/          Playwright specs + helpers (API client for setup, cleanup and veri
 
 ## Attribution
 
-Built with React, MUI and MUI X Charts, TanStack Query, React Router, Vite and Playwright (all MIT or Apache-2.0). No templates or pre-existing application code were used.
+Built with React, MUI, Chart.js (react-chartjs-2), TanStack Query, React Router, Vite and Playwright (all MIT or Apache-2.0). No templates or pre-existing application code were used.

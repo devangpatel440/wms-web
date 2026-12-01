@@ -33,6 +33,6 @@
 
 ## Remaining uncertainty
 
-- **Hosted deployment** (Vercel Python runtime + Neon) was set up after the local verification. The numbers above come from local runs, so check the hosted URLs by hand before submitting.
+- **Hosted deployment** (Vercel Python runtime + Neon Postgres) was set up after the local verification. The Playwright numbers above come from local runs. The hosted site was checked by hand (login as each role, load/unload, dashboard), not by the automated suite.
 - **Concurrency on Postgres.** Row locking on Postgres was not load-tested. The Django tests run on SQLite, where `select_for_update` does nothing. The partial unique constraints are the guarantee that applies on both databases.
 - **Accessibility.** I checked semantic roles and text labels, but did not run a screen reader.
